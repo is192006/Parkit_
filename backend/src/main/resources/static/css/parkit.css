@@ -757,3 +757,21 @@ body.app-booting .boot-screen { display: flex; }
 .theme-toggle { font-size: 1.1rem; }
 .theme-toggle-floating { position: fixed; top: 0.75rem; right: 0.75rem; z-index: 1030; background: var(--pk-surface); border: 1px solid var(--pk-border); box-shadow: var(--pk-shadow-sm); }
 @media print { .theme-toggle { display: none !important; } }
+
+/* ------------------------------------------------------------------ admin slot map */
+.slot-map-legend li strong { margin-left: 0.15rem; }
+.slot-map-group + .slot-map-group { margin-top: 1.25rem; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); gap: 0.5rem; }
+.slot-tile {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.25rem;
+  min-height: 4.25rem; padding: 0.5rem 0.6rem; border-radius: var(--pk-radius-sm);
+  background: var(--slot-color); color: #fff; text-decoration: none; font-size: 0.8125rem;
+  border: 2px solid transparent; transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+a.slot-tile:hover, .slot-tile:focus-visible { color: #fff; transform: translateY(-1px); box-shadow: var(--pk-shadow-md); }
+.slot-tile-number { font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.02em; }
+.slot-tile-icon { position: absolute; top: 0.4rem; right: 0.5rem; font-size: 0.9rem; opacity: 0.9; }
+.slot-tile-plate { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.6875rem; opacity: 0.95; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-tile.state-free { background: color-mix(in srgb, var(--slot-color) 14%, var(--pk-surface)); color: var(--pk-accent-text); border-color: color-mix(in srgb, var(--slot-color) 45%, transparent); }
+.slot-tile.state-inactive { background: repeating-linear-gradient(135deg, var(--pk-surface-muted) 0 6px, var(--pk-surface) 6px 12px); color: var(--pk-text-muted); border: 1px dashed var(--pk-border-strong); }
+.slot-tile.is-overstaying { border-color: #DC2626; box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35); }
