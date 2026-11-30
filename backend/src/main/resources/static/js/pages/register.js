@@ -3,11 +3,12 @@
 // customer is signed in with the same credentials and taken to their dashboard.
 import { api, ApiError } from '../api.js';
 import { currentUser, destinationFor, LOGIN_PATH } from '../auth.js';
-import { showFieldErrors, clearFieldErrors, setButtonLoading, wirePasswordToggles } from '../ui.js';
+import { showFieldErrors, clearFieldErrors, setButtonLoading, wirePasswordToggles, themeToggle } from '../ui.js';
 import {
   validate, required, maxLength, email, phone, password, matches, formValues, FIELD_ALIASES,
 } from '../validation.js';
 
+document.body.append(themeToggle({ floating: true }));
 const next = new URLSearchParams(window.location.search).get('next');
 const form = document.getElementById('register-form');
 if (next) {

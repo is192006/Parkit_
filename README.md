@@ -83,6 +83,17 @@ The full endpoint list is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §8.
   links (`AppCrawlUiTest`); stacked mobile tables fixed; tooltips dismissable with Escape;
   scanned QR content restricted to the reference format; heading order fixed; unused
   "coming soon" navigation code removed.
+- **Quick wins (frontend only, no API changes):**
+  - *Printable receipt* — "Print / save receipt" on `/customer/confirmation.html` prints a
+    clean receipt (or PDF) with the booking details, QR code and amount paid.
+  - *Add to calendar* — downloads an `.ics` event for a confirmed booking (`js/ics.js`).
+  - *CSV export* — admin bookings (all rows matching the filters) and the occupancy and
+    revenue tables on reports (`js/download.js`).
+  - *Dark mode* — toggle in the top bar, saved in the browser, follows the OS setting
+    until chosen (`js/theme.js`).
+  - *Slot map* — admin dashboard grid of every slot coloured free / held / parked /
+    blocked / inactive, with overstays flagged; parked and held tiles link to the
+    booking (`js/slot-map.js`).
 
 ## Prerequisites
 
