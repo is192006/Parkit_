@@ -645,3 +645,142 @@ body.app-booting .boot-screen { display: flex; }
 .duration-summary.is-invalid { background: var(--pk-danger-soft); color: var(--pk-danger); }
 .duration-summary .duration-detail { font-weight: 400; color: var(--pk-text-secondary); }
 .duration-summary.is-invalid .duration-detail { color: var(--pk-danger); }
+
+/* ------------------------------------------------------------------ print (receipt) */
+.receipt-header { justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--pk-text); }
+.receipt-brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.25rem; font-weight: 700; }
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .app-sidebar, .app-topbar, .skip-link, .toast-container, .boot-screen { display: none !important; }
+  .app-layout { display: block; min-height: 0; }
+  .app-content { padding: 0; max-width: none; }
+  .card { box-shadow: none !important; border-color: #999 !important; break-inside: avoid; }
+  .row > [class*="col-lg-"] { flex: 0 0 auto; width: 50%; }
+  .alert { border: 1px solid #999 !important; background: #fff !important; color: #000 !important; }
+  a[href]::after { content: none !important; }
+}
+
+/* ================================================================== dark mode
+ * Set by /js/theme.js on <html data-theme="dark" data-bs-theme="dark">.
+ * Tokens are re-pointed first; the rules after them cover places where the light
+ * theme used a literal colour. In dark mode --pk-primary is a light blue used as
+ * text and as a fill with dark text (--pk-on-primary); deep navy surfaces (sidebar,
+ * hero, auth panel) use --pk-navy instead.
+ */
+:root[data-theme="dark"] {
+  --pk-bg: #0B1120;
+  --pk-surface: #111827;
+  --pk-surface-muted: #1F2937;
+  --pk-border: #263244;
+  --pk-border-strong: #374151;
+
+  --pk-primary: #A5B4FC;
+  --pk-primary-hover: #C7D2FE;
+  --pk-primary-soft: #1E2A4A;
+  --pk-on-primary: #0B1220;
+  --pk-navy: #0A1433;
+  --pk-accent-soft: #0B3B2E;
+  --pk-accent-text: #34D399;
+
+  --pk-text: #E5E7EB;
+  --pk-text-secondary: #CBD5E1;
+  --pk-text-muted: #94A3B8;
+
+  --pk-danger: #F87171;
+  --pk-danger-soft: #3B1518;
+  --pk-warning-text: #FCD34D;
+  --pk-warning-soft: #3A2A0C;
+  --pk-info-text: #93C5FD;
+  --pk-info-soft: #172A4A;
+
+  --pk-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --pk-shadow: 0 1px 3px rgba(0, 0, 0, 0.45), 0 1px 2px rgba(0, 0, 0, 0.3);
+  --pk-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5);
+  --pk-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+  --bs-body-bg: var(--pk-bg);
+  --bs-body-color: var(--pk-text);
+  --bs-secondary-color: var(--pk-text-muted);
+  --bs-border-color: var(--pk-border);
+  --bs-tertiary-bg: var(--pk-surface-muted);
+  --bs-primary: #A5B4FC;
+  --bs-primary-rgb: 165, 180, 252;
+  --bs-success: #34D399;
+  --bs-success-rgb: 52, 211, 153;
+  --bs-danger: #F87171;
+  --bs-danger-rgb: 248, 113, 113;
+  --bs-link-color: #A5B4FC;
+  --bs-link-color-rgb: 165, 180, 252;
+  --bs-link-hover-color: #C7D2FE;
+  --bs-link-hover-color-rgb: 199, 210, 254;
+  --bs-heading-color: var(--pk-text);
+  --bs-emphasis-color: #F9FAFB;
+  --bs-code-color: #A5B4FC;
+  color-scheme: dark;
+}
+[data-theme="dark"] .btn-primary {
+  --bs-btn-color: var(--pk-on-primary); --bs-btn-hover-color: var(--pk-on-primary); --bs-btn-active-color: var(--pk-on-primary);
+  --bs-btn-disabled-color: var(--pk-on-primary); --bs-btn-active-bg: #818CF8; --bs-btn-active-border-color: #818CF8;
+}
+[data-theme="dark"] .btn-accent { --bs-btn-color: var(--pk-on-primary); --bs-btn-hover-color: var(--pk-on-primary); --bs-btn-active-color: var(--pk-on-primary); --bs-btn-disabled-color: var(--pk-on-primary); }
+[data-theme="dark"] .btn-danger { --bs-btn-color: #1A0505; --bs-btn-hover-bg: #FCA5A5; --bs-btn-hover-border-color: #FCA5A5; --bs-btn-hover-color: #1A0505; }
+[data-theme="dark"] .skip-link,
+[data-theme="dark"] .avatar,
+[data-theme="dark"] .slot-chip,
+[data-theme="dark"] .booking-steps li.active > span { color: var(--pk-on-primary); }
+[data-theme="dark"] .skip-link:focus { color: var(--pk-on-primary); }
+[data-theme="dark"] .brand-mark,
+[data-theme="dark"] .avatar.avatar-accent,
+[data-theme="dark"] .booking-steps li.done > span { color: var(--pk-on-primary); }
+[data-theme="dark"] .filter-bar .btn[aria-pressed="true"] { --bs-btn-color: var(--pk-on-primary); --bs-btn-hover-color: var(--pk-on-primary); }
+
+/* Deep navy panels stay navy (light text on them is unchanged). */
+[data-theme="dark"] .app-sidebar { background-color: var(--pk-navy) !important; border-right: 1px solid var(--pk-border); }
+[data-theme="dark"] .hero,
+[data-theme="dark"] .auth-aside { background: var(--pk-navy); }
+[data-theme="dark"] .app-sidebar .brand-mark { color: var(--pk-on-primary); }
+
+/* Translucent bars and literal light colours. */
+[data-theme="dark"] .app-topbar,
+[data-theme="dark"] .public-nav { background: rgba(17, 24, 39, 0.9); }
+[data-theme="dark"] .table { --bs-table-hover-bg: #172033; --bs-table-color: var(--pk-text); --bs-table-hover-color: var(--pk-text); }
+[data-theme="dark"] .form-control::placeholder { color: #6B7280; }
+[data-theme="dark"] .skeleton { background: linear-gradient(90deg, #1F2937 25%, #273244 50%, #1F2937 75%); background-size: 200% 100%; }
+[data-theme="dark"] .stat-card.tone-warning { border-color: #92400E; }
+[data-theme="dark"] .stat-card.tone-danger { border-color: #7F1D1D; }
+[data-theme="dark"] .status-badge.tone-success { color: #6EE7B7; }
+[data-theme="dark"] .status-badge.tone-danger { color: #FCA5A5; }
+[data-theme="dark"] .status-badge.tone-violet { background: #2E1F5E; color: #C4B5FD; }
+[data-theme="dark"] .status-badge.tone-neutral { color: #CBD5E1; }
+[data-theme="dark"] .alert-danger { --bs-alert-color: #FCA5A5; --bs-alert-border-color: #7F1D1D; }
+[data-theme="dark"] .alert-success { --bs-alert-color: #6EE7B7; --bs-alert-border-color: #065F46; }
+[data-theme="dark"] .alert-warning { --bs-alert-border-color: #78350F; }
+[data-theme="dark"] .alert-info { --bs-alert-border-color: #1E3A8A; }
+[data-theme="dark"] .chart-tooltip { background: #F3F4F6; color: #111827; }
+[data-theme="dark"] .seg-label.dark { color: #111827; }
+/* The QR code keeps its white quiet zone so scanners can read it. */
+[data-theme="dark"] .qr-frame { background: #fff; border-color: #fff; }
+
+/* Toggle button */
+.theme-toggle { font-size: 1.1rem; }
+.theme-toggle-floating { position: fixed; top: 0.75rem; right: 0.75rem; z-index: 1030; background: var(--pk-surface); border: 1px solid var(--pk-border); box-shadow: var(--pk-shadow-sm); }
+@media print { .theme-toggle { display: none !important; } }
+
+/* ------------------------------------------------------------------ admin slot map */
+.slot-map-legend li strong { margin-left: 0.15rem; }
+.slot-map-group + .slot-map-group { margin-top: 1.25rem; }
+.slot-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.25rem, 1fr)); gap: 0.5rem; }
+.slot-tile {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 0.25rem;
+  min-height: 4.25rem; padding: 0.5rem 0.6rem; border-radius: var(--pk-radius-sm);
+  background: var(--slot-color); color: #fff; text-decoration: none; font-size: 0.8125rem;
+  border: 2px solid transparent; transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+a.slot-tile:hover, .slot-tile:focus-visible { color: #fff; transform: translateY(-1px); box-shadow: var(--pk-shadow-md); }
+.slot-tile-number { font-weight: 700; font-size: 0.9375rem; letter-spacing: 0.02em; }
+.slot-tile-icon { position: absolute; top: 0.4rem; right: 0.5rem; font-size: 0.9rem; opacity: 0.9; }
+.slot-tile-plate { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.6875rem; opacity: 0.95; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.slot-tile.state-free { background: color-mix(in srgb, var(--slot-color) 14%, var(--pk-surface)); color: var(--pk-accent-text); border-color: color-mix(in srgb, var(--slot-color) 45%, transparent); }
+.slot-tile.state-inactive { background: repeating-linear-gradient(135deg, var(--pk-surface-muted) 0 6px, var(--pk-surface) 6px 12px); color: var(--pk-text-muted); border: 1px dashed var(--pk-border-strong); }
+.slot-tile.is-overstaying { border-color: #DC2626; box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.35); }

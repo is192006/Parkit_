@@ -7,6 +7,7 @@ import { bootPortal } from '../shell.js';
 import { el, icon, emptyState, skeletonRows, toastError, withButtonLoading } from '../ui.js';
 import { api, ApiError } from '../api.js';
 import { money, time, dateTime, duration } from '../format.js';
+import { loadSlotMap, slotMapCard } from '../slot-map.js';
 
 const root = document.querySelector('[data-dashboard]');
 const todayLabel = document.querySelector('[data-today]');
@@ -15,6 +16,8 @@ const refreshButton = document.querySelector('[data-action="refresh"]');
 
 const CATEGORY_LABEL = { CAR: 'Cars', BIKE: 'Bikes' };
 let loaded = false;
+// Kept across re-renders so a refresh does not flash the map away.
+const slotMapBox = el('div', { dataset: { slotMapBox: '' }, 'aria-live': 'polite' });
 let sequence = 0;
 
 await bootPortal();
@@ -188,7 +191,25 @@ function render(dashboard, occupancy) {
     el('div', { class: 'row g-3 mb-4' },
       el('div', { class: 'col-lg-7' }, categoryCard(occupancy)),
       el('div', { class: 'col-lg-5' }, attentionCard(dashboard))),
+    slotMapBox,
     overstayCard(occupancy));
+}
+
+/** The slot map loads after the headline figures; a failure here leaves the rest of the dashboard intact. */
+async function renderSlotMap(occupancy, mine) {
+  if (!slotMapBox.childElementCount) {
+    slotMapBox.replaceChildren(el('div', { class: 'card mb-4' }, el('div', { class: 'card-body' },
+      el('span', { class: 'skeleton mb-3', style: { width: '30%' } }), el('span', { class: 'skeleton', style: { width: '100%', height: '6rem' } }))));
+  }
+  try {
+    const tiles = await loadSlotMap(occupancy);
+    if (mine !== sequence) return;
+    slotMapBox.replaceChildren(slotMapCard(tiles));
+  } catch (err) {
+    if (mine !== sequence) return;
+    slotMapBox.replaceChildren(el('div', { class: 'alert alert-warning mb-4', role: 'status', dataset: { slotMapError: '' } },
+      'The slot map could not be loaded. ', err instanceof ApiError ? err.message : 'Check your connection and try again.'));
+  }
 }
 
 async function load() {
@@ -203,6 +224,7 @@ async function load() {
     if (mine !== sequence) return;
     render(dashboard, occupancy);
     loaded = true;
+    await renderSlotMap(occupancy, mine);
   } catch (err) {
     if (mine !== sequence) return;
     if (loaded) {

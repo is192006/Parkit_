@@ -343,3 +343,31 @@ export function wirePasswordToggles(root = document) {
     sync();
   });
 }
+
+/* ----------------------------------------------------------------- theme */
+
+/**
+ * Light/dark switch (state lives in /js/theme.js, loaded in every page's <head>).
+ * `floating` pins it to the top-right corner for pages without a top bar.
+ */
+export function themeToggle({ floating = false } = {}) {
+  const theme = window.ParkitTheme;
+  const btn = el('button', {
+    type: 'button',
+    class: `btn btn-ghost btn-icon theme-toggle${floating ? ' theme-toggle-floating' : ''}`,
+    dataset: { action: 'toggle-theme' },
+  });
+  if (!theme) { btn.hidden = true; return btn; }
+  const sync = () => {
+    const dark = theme.get() === 'dark';
+    const label = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    btn.replaceChildren(icon(dark ? 'sun' : 'moon-stars'), el('span', { class: 'visually-hidden' }, label));
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.title = label;
+  };
+  btn.addEventListener('click', () => theme.toggle());
+  document.addEventListener('parkit:themechange', sync);
+  sync();
+  return btn;
+}
