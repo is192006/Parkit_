@@ -636,3 +636,18 @@ body.app-booting .boot-screen { display: flex; }
   white-space: pre-wrap; word-break: break-word; font-size: 0.8125rem; background: var(--pk-surface-muted);
   padding: 0.4rem 0.6rem; border-radius: var(--pk-radius-sm); color: var(--pk-text);
 }
+
+/* ------------------------------------------------------------------ print (receipt) */
+.receipt-header { justify-content: space-between; align-items: flex-start; gap: 1rem; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--pk-text); }
+.receipt-brand { display: flex; align-items: center; gap: 0.5rem; font-size: 1.25rem; font-weight: 700; }
+@media print {
+  @page { margin: 14mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  .app-sidebar, .app-topbar, .skip-link, .toast-container, .boot-screen { display: none !important; }
+  .app-layout { display: block; min-height: 0; }
+  .app-content { padding: 0; max-width: none; }
+  .card { box-shadow: none !important; border-color: #999 !important; break-inside: avoid; }
+  .row > [class*="col-lg-"] { flex: 0 0 auto; width: 50%; }
+  .alert { border: 1px solid #999 !important; background: #fff !important; color: #000 !important; }
+  a[href]::after { content: none !important; }
+}
