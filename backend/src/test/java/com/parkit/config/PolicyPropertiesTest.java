@@ -75,7 +75,7 @@ class PolicyPropertiesTest {
 
     @Test
     void failsWhenDurationsOffTheGrid() {
-        assertStartupFails("parkit.policy.min-duration=70m", "multiples of timeIncrement");
+        assertStartupFails("parkit.policy.min-duration=90s", "multiples of timeIncrement");
     }
 
     private void assertStartupFails(String property, String expectedMessage) {
