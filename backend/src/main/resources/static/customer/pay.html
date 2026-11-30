@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Payment · ParkIt</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/js/pages/pay.js"></script>
+</head>
+<body class="app-booting" data-portal="customer" data-page="book" data-title="Payment">
+  <div class="boot-screen" role="status" aria-live="polite">
+    <span class="spinner-border" aria-hidden="true"></span><span class="visually-hidden">Loading ParkIt…</span>
+  </div>
+  <div class="app-layout">
+    <div class="app-main">
+      <main id="main" class="app-content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Complete payment</h1>
+            <p class="page-subtitle">Your slot is held while you pay. The booking is confirmed only after a successful payment.</p>
+          </div>
+        </div>
+        <ol class="booking-steps" aria-label="Booking steps">
+          <li class="done"><span><i class="bi bi-check-lg" aria-hidden="true"></i></span>Details &amp; quote</li>
+          <li class="active" aria-current="step"><span>2</span>Payment</li>
+          <li><span>3</span>Confirmation</li>
+        </ol>
+        <div data-pay-root></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

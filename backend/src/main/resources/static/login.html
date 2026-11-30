@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · ParkIt</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/js/pages/login.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="auth-layout">
+    <aside class="auth-aside" aria-label="About ParkIt">
+      <a class="brand text-white" href="/"><span class="brand-mark" aria-hidden="true">P</span><span>ParkIt</span></a>
+      <div>
+        <h2 class="mb-4">Your parking slot, reserved before you arrive.</h2>
+        <ul class="auth-points list-unstyled mb-0">
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>See the exact price before you pay.</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Enter with a QR code — no tickets.</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Cancel up to 2 hours before for a full refund.</span></li>
+        </ul>
+      </div>
+      <p class="small mb-0" style="color:#94A3B8">Times are shown in India Standard Time (IST).</p>
+    </aside>
+    <main id="main" class="auth-main" tabindex="-1">
+      <div class="auth-card">
+        <div class="auth-mobile-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">P</span><span>ParkIt</span></a></div>
+        <h1 class="mb-1">Welcome back</h1>
+        <p class="text-muted mb-4">Sign in to manage your bookings.</p>
+        <div data-page-notice></div>
+        <form id="login-form" novalidate>
+          <div class="mb-3">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" id="email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="mb-4">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-field">
+              <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle"></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg w-100">Sign in</button>
+        </form>
+        <p class="text-center text-muted mt-4 mb-0">New to ParkIt? <a href="/register.html" data-keep-next>Create an account</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

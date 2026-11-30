@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · ParkIt</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/js/pages/admin-dashboard.js"></script>
+</head>
+<body class="app-booting" data-portal="admin" data-page="dashboard" data-title="Dashboard">
+  <div class="boot-screen" role="status" aria-live="polite">
+    <span class="spinner-border" aria-hidden="true"></span><span class="visually-hidden">Loading ParkIt…</span>
+  </div>
+  <div class="app-layout">
+    <div class="app-main">
+      <main id="main" class="app-content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Operations dashboard</h1>
+            <p class="page-subtitle" data-today>Today’s facility activity.</p>
+          </div>
+          <div class="d-flex align-items-center gap-3">
+            <span class="updated-at" data-updated-at role="status" aria-live="polite"></span>
+            <button type="button" class="btn btn-outline-primary btn-sm" data-action="refresh">
+              <i class="bi bi-arrow-clockwise" aria-hidden="true"></i>Refresh
+            </button>
+          </div>
+        </div>
+        <div data-dashboard aria-busy="true"></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

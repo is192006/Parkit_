@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book parking · ParkIt</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/js/pages/book.js"></script>
+</head>
+<body class="app-booting" data-portal="customer" data-page="book" data-title="Book parking">
+  <div class="boot-screen" role="status" aria-live="polite">
+    <span class="spinner-border" aria-hidden="true"></span><span class="visually-hidden">Loading ParkIt…</span>
+  </div>
+  <div class="app-layout">
+    <div class="app-main">
+      <main id="main" class="app-content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Book parking</h1>
+            <p class="page-subtitle">Choose your vehicle and time. We assign the best available slot for you.</p>
+          </div>
+        </div>
+        <ol class="booking-steps" aria-label="Booking steps">
+          <li class="active" aria-current="step"><span>1</span>Details &amp; quote</li>
+          <li><span>2</span>Payment</li>
+          <li><span>3</span>Confirmation</li>
+        </ol>
+        <div data-hold-banner></div>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <section class="card" aria-labelledby="details-h">
+              <div class="card-header"><h2 class="card-title" id="details-h">Booking details</h2></div>
+              <div class="card-body" data-form-host>
+                <form id="booking-form" class="row g-3" novalidate>
+                  <div class="col-12">
+                    <label class="form-label" for="vehicleId">Vehicle</label>
+                    <select class="form-select" id="vehicleId" name="vehicleId" required></select>
+                  </div>
+                  <fieldset class="col-12">
+                    <legend class="form-label mb-2"><i class="bi bi-box-arrow-in-right me-1" aria-hidden="true"></i>Arriving</legend>
+                    <div class="row g-2">
+                      <div class="col-7">
+                        <label class="form-label small text-muted mb-1" for="startDate">Date</label>
+                        <input class="form-control" id="startDate" type="date" required aria-describedby="time-help">
+                      </div>
+                      <div class="col-5">
+                        <label class="form-label small text-muted mb-1" for="startClock">Time</label>
+                        <input class="form-control" id="startClock" type="time" step="60" required aria-describedby="time-help">
+                      </div>
+                    </div>
+                    <input type="hidden" id="startTime" name="startTime">
+                  </fieldset>
+                  <fieldset class="col-12">
+                    <legend class="form-label mb-2"><i class="bi bi-box-arrow-right me-1" aria-hidden="true"></i>Leaving</legend>
+                    <div class="row g-2">
+                      <div class="col-7">
+                        <label class="form-label small text-muted mb-1" for="endDate">Date</label>
+                        <input class="form-control" id="endDate" type="date" required aria-describedby="time-help">
+                      </div>
+                      <div class="col-5">
+                        <label class="form-label small text-muted mb-1" for="endClock">Time</label>
+                        <input class="form-control" id="endClock" type="time" step="60" required aria-describedby="time-help">
+                      </div>
+                    </div>
+                    <input type="hidden" id="endTime" name="endTime">
+                  </fieldset>
+                  <div class="col-12">
+                    <div class="duration-summary" data-duration-summary aria-live="polite"></div>
+                    <div class="form-text mt-2" id="time-help">Times are in India Standard Time (IST). Park for 1 hour up to 7 days. Choose any time from now, up to 30 days ahead.</div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-calculator" aria-hidden="true"></i>Get price</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+          <div class="col-lg-5">
+            <section class="card quote-card" aria-labelledby="quote-h" aria-live="polite" data-quote>
+              <div class="card-header"><h2 class="card-title" id="quote-h">Price &amp; review</h2></div>
+              <div class="card-body" data-quote-body></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

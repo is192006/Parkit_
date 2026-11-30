@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arrival desk · ParkIt</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script src="/vendor/jsqr/jsQR.js" defer></script>
+  <script type="module" src="/js/pages/admin-desk.js"></script>
+</head>
+<body class="app-booting" data-portal="admin" data-page="desk" data-title="Arrival desk">
+  <div class="boot-screen" role="status" aria-live="polite">
+    <span class="spinner-border" aria-hidden="true"></span><span class="visually-hidden">Loading ParkIt…</span>
+  </div>
+  <div class="app-layout">
+    <div class="app-main">
+      <main id="main" class="app-content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Arrival desk</h1>
+            <p class="page-subtitle">Verify, check in and check out vehicles.</p>
+          </div>
+          <div class="d-flex flex-wrap gap-2" data-page-actions></div>
+        </div>
+        <div data-page-root aria-busy="true"></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+# ParkIt application configuration.
+# Credentials are NEVER stored here: they come from environment variables
+# (see README.md and .env.example). The application fails to start if
+# PARKIT_DB_USERNAME / PARKIT_DB_PASSWORD are not provided.
+
+spring:
+  application:
+    name: parkit
+
+  datasource:
+    url: ${PARKIT_DB_URL:jdbc:postgresql://localhost:5432/parkit_db}
+    username: ${PARKIT_DB_USERNAME}
+    password: ${PARKIT_DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${PARKIT_DB_POOL_SIZE:10}
+      # ARCHITECTURE.md §6: a lock wait longer than 5 s fails (SQLSTATE 55P03) and is
+      # returned as HTTP 409 "please retry" instead of blocking the request.
+      # Set per connection because Hibernate ignores JPA lock-timeout hints on PostgreSQL.
+      connection-init-sql: SET lock_timeout = '5s'
+
+  jpa:
+    # Flyway owns the schema; Hibernate only validates entity mappings.
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+  mvc:
+    problemdetails:
+      enabled: true
+
+parkit:
+  # First ADMIN, created at start-up only if no ADMIN exists (FR-04). Values come
+  # only from the environment; nothing is stored in source control.
+  admin:
+    email: ${PARKIT_ADMIN_EMAIL:}
+    password: ${PARKIT_ADMIN_PASSWORD:}
+    name: ${PARKIT_ADMIN_NAME:Administrator}
+    phone: ${PARKIT_ADMIN_PHONE:}
+
+  # Background jobs (hold-expiry sweep every 60 s). Disabled in tests, which run the sweep directly.
+  scheduler:
+    enabled: ${PARKIT_SCHEDULER_ENABLED:true}
+    hold-expiry-interval-ms: 60000
+
+  # Version 1 policy constants (BUSINESS_RULES.md). Bound to PolicyProperties and
+  # validated at startup. Rates and operating hours are database-managed, not here.
+  policy:
+    min-advance: 0m          # was 30m; set to 0 for the demo (book and park straight away)
+    payment-hold: 5m
+    late-arrival-grace: 15m
+    early-check-in-allowance: 30m
+    customer-cancellation-cutoff: 2h
+    time-increment: 1m       # was 15m; any whole minute (V5 relaxes ck_grid to match)
+    min-duration: 1h
+    max-duration: 7d
+    booking-horizon: 30d
+    overstay-penalty: 100.00
+    overstay-grace: 0m
+    reassignment-wait: 15m
+    max-active-holds-per-customer: 1
+
+server:
+  port: ${PARKIT_SERVER_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        http-only: true
+        same-site: lax
+  error:
+    # Never reveal internals in error responses (SRS §4 Security).
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+    include-exception: false
