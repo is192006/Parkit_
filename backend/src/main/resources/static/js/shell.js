@@ -11,7 +11,7 @@
  */
 import { requireRole, logout, ROLES, HOME } from './auth.js';
 import { api } from './api.js';
-import { el, icon, toast } from './ui.js';
+import { el, icon, toast, themeToggle } from './ui.js';
 import { initials } from './format.js';
 
 export const NAV = Object.freeze({
@@ -145,6 +145,7 @@ function topbar(cfg, user, title, { demo }) {
         class: 'btn btn-accent btn-sm d-none d-sm-inline-flex', href: cfg.cta.href,
         onclick: demo ? (e) => { e.preventDefault(); toast('Booking flow arrives in a later phase.'); } : null,
       }, icon(cfg.cta.icon), cfg.cta.label) : null,
+      themeToggle(),
       userMenu(cfg, user, { demo })));
 }
 

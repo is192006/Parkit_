@@ -3,7 +3,9 @@
 // "session expired" redirect, hence notifyUnauthorized: false.
 import { api, ApiError } from '../api.js';
 import { currentUser, destinationFor } from '../auth.js';
-import { alertBox, showFieldErrors, clearFieldErrors, withButtonLoading, wirePasswordToggles } from '../ui.js';
+import { alertBox, showFieldErrors, clearFieldErrors, withButtonLoading, wirePasswordToggles, themeToggle } from '../ui.js';
+
+document.body.append(themeToggle({ floating: true }));
 import { validate, required, email, formValues } from '../validation.js';
 
 const params = new URLSearchParams(window.location.search);
