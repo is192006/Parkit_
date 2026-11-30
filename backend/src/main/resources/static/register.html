@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account · ParkIt</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/js/pages/register.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="auth-layout">
+    <aside class="auth-aside" aria-label="About ParkIt">
+      <a class="brand text-white" href="/"><span class="brand-mark" aria-hidden="true">P</span><span>ParkIt</span></a>
+      <div>
+        <h2 class="mb-4">Your parking slot, reserved before you arrive.</h2>
+        <ul class="auth-points list-unstyled mb-0">
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>See the exact price before you pay.</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Enter with a QR code — no tickets.</span></li>
+          <li><i class="bi bi-check-circle-fill" aria-hidden="true"></i><span>Cancel up to 2 hours before for a full refund.</span></li>
+        </ul>
+      </div>
+      <p class="small mb-0" style="color:#94A3B8">Times are shown in India Standard Time (IST).</p>
+    </aside>
+    <main id="main" class="auth-main" tabindex="-1">
+      <div class="auth-card wide">
+        <div class="auth-mobile-brand"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true">P</span><span>ParkIt</span></a></div>
+        <h1 class="mb-1">Create your account</h1>
+        <p class="text-muted mb-4">It takes a minute. You can add your vehicle right after.</p>
+        <form id="register-form" class="row g-3" novalidate>
+          <div class="col-12">
+            <label class="form-label" for="name">Full name</label>
+            <input class="form-control" id="name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" id="email" name="email" type="email" autocomplete="email" maxlength="150" required>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="phone">Phone</label>
+            <input class="form-control" id="phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="98765 43210" required>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="password">Password</label>
+            <div class="password-field">
+              <input class="form-control" id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-help" required>
+              <button type="button" class="password-toggle"></button>
+            </div>
+            <div class="form-text" id="password-help">At least 8 characters.</div>
+          </div>
+          <div class="col-sm-6">
+            <label class="form-label" for="confirmPassword">Confirm password</label>
+            <input class="form-control" id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required>
+          </div>
+          <div class="col-12 mt-4">
+            <button type="submit" class="btn btn-primary btn-lg w-100">Create account</button>
+          </div>
+        </form>
+        <p class="text-center text-muted mt-4 mb-0">Already have an account? <a href="/login.html" data-keep-next>Sign in</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

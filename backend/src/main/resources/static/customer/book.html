@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book parking · ParkIt</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/js/pages/book.js"></script>
+</head>
+<body class="app-booting" data-portal="customer" data-page="book" data-title="Book parking">
+  <div class="boot-screen" role="status" aria-live="polite">
+    <span class="spinner-border" aria-hidden="true"></span><span class="visually-hidden">Loading ParkIt…</span>
+  </div>
+  <div class="app-layout">
+    <div class="app-main">
+      <main id="main" class="app-content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>Book parking</h1>
+            <p class="page-subtitle">Choose your vehicle and time. We assign the best available slot for you.</p>
+          </div>
+        </div>
+        <ol class="booking-steps" aria-label="Booking steps">
+          <li class="active" aria-current="step"><span>1</span>Details &amp; quote</li>
+          <li><span>2</span>Payment</li>
+          <li><span>3</span>Confirmation</li>
+        </ol>
+        <div data-hold-banner></div>
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <section class="card" aria-labelledby="details-h">
+              <div class="card-header"><h2 class="card-title" id="details-h">Booking details</h2></div>
+              <div class="card-body" data-form-host>
+                <form id="booking-form" class="row g-3" novalidate>
+                  <div class="col-12">
+                    <label class="form-label" for="vehicleId">Vehicle</label>
+                    <select class="form-select" id="vehicleId" name="vehicleId" required></select>
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="startTime">Start</label>
+                    <input class="form-control" id="startTime" name="startTime" type="datetime-local" step="900" required aria-describedby="time-help">
+                  </div>
+                  <div class="col-sm-6">
+                    <label class="form-label" for="endTime">End</label>
+                    <input class="form-control" id="endTime" name="endTime" type="datetime-local" step="900" required aria-describedby="time-help">
+                  </div>
+                  <div class="col-12">
+                    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Quick duration">
+                      <button type="button" class="btn btn-outline-primary btn-sm" data-duration="60">1 hour</button>
+                      <button type="button" class="btn btn-outline-primary btn-sm" data-duration="120">2 hours</button>
+                      <button type="button" class="btn btn-outline-primary btn-sm" data-duration="240">4 hours</button>
+                      <button type="button" class="btn btn-outline-primary btn-sm" data-duration="480">8 hours</button>
+                      <button type="button" class="btn btn-outline-primary btn-sm" data-duration="1440">1 day</button>
+                    </div>
+                    <div class="form-text mt-2" id="time-help">India Standard Time (IST). 15-minute steps, 1 hour to 7 days, starting at least 30 minutes from now and within 30 days.</div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-calculator" aria-hidden="true"></i>Get price</button>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </div>
+          <div class="col-lg-5">
+            <section class="card quote-card" aria-labelledby="quote-h" aria-live="polite" data-quote>
+              <div class="card-header"><h2 class="card-title" id="quote-h">Price &amp; review</h2></div>
+              <div class="card-body" data-quote-body></div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

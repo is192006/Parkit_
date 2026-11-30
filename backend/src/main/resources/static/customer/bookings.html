@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My bookings · ParkIt</title>
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/js/pages/bookings.js"></script>
+</head>
+<body class="app-booting" data-portal="customer" data-page="bookings" data-title="My bookings">
+  <div class="boot-screen" role="status" aria-live="polite">
+    <span class="spinner-border" aria-hidden="true"></span><span class="visually-hidden">Loading ParkIt…</span>
+  </div>
+  <div class="app-layout">
+    <div class="app-main">
+      <main id="main" class="app-content" tabindex="-1">
+        <div class="page-header">
+          <div>
+            <h1>My bookings</h1>
+            <p class="page-subtitle">Upcoming stays, history, cancellations and refunds.</p>
+          </div>
+        </div>
+        <div data-hold-banner></div>
+        <div class="filter-bar mb-3" role="group" aria-label="Filter bookings by status" data-filters></div>
+        <div class="card table-card">
+          <div class="table-responsive">
+            <table class="table table-hover table-stack">
+              <caption class="visually-hidden" data-caption>Your bookings</caption>
+              <thead>
+                <tr><th scope="col">Reference</th><th scope="col">When</th><th scope="col">Vehicle</th><th scope="col">Slot</th><th scope="col" class="text-end">Amount</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Open</span></th></tr>
+              </thead>
+              <tbody id="booking-rows"></tbody>
+            </table>
+          </div>
+          <div class="card-body border-top" data-pagination></div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

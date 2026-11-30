@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Style guide · ParkIt</title>
+  <meta name="description" content="ParkIt design system: colours, typography and reusable components.">
+  <link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/inter/inter.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/css/parkit.css">
+  <script src="/vendor/bootstrap/bootstrap.bundle.min.js" defer></script>
+  <script type="module" src="/js/pages/style-guide.js"></script>
+</head>
+<body class="app-booting">
+  <div class="boot-screen" role="status" aria-live="polite">
+    <span class="spinner-border" aria-hidden="true"></span><span class="visually-hidden">Loading…</span>
+  </div>
+  <div class="app-layout">
+    <div class="app-main">
+      <main id="main" class="app-content" tabindex="-1">
+
+        <div class="page-header">
+          <div>
+            <h1>Design system</h1>
+            <p class="page-subtitle">Modern SaaS — clean &amp; professional. Shared by the customer and admin portals.</p>
+          </div>
+          <div class="btn-group" role="group" aria-label="Preview the shell as">
+            <input type="radio" class="btn-check" name="sg-portal" id="sg-portal-customer" value="customer" checked>
+            <label class="btn btn-outline-primary btn-sm" for="sg-portal-customer"><i class="bi bi-person" aria-hidden="true"></i>Customer shell</label>
+            <input type="radio" class="btn-check" name="sg-portal" id="sg-portal-admin" value="admin">
+            <label class="btn btn-outline-primary btn-sm" for="sg-portal-admin"><i class="bi bi-shield-lock" aria-hidden="true"></i>Admin shell</label>
+          </div>
+        </div>
+
+        <nav class="mb-4" aria-label="Style guide sections">
+          <ul class="nav nav-pills gap-1 small flex-wrap">
+            <li class="nav-item"><a class="nav-link py-1" href="#colours">Colours</a></li>
+            <li class="nav-item"><a class="nav-link py-1" href="#typography">Typography</a></li>
+            <li class="nav-item"><a class="nav-link py-1" href="#buttons">Buttons</a></li>
+            <li class="nav-item"><a class="nav-link py-1" href="#forms">Forms</a></li>
+            <li class="nav-item"><a class="nav-link py-1" href="#cards">Cards</a></li>
+            <li class="nav-item"><a class="nav-link py-1" href="#badges">Badges</a></li>
+            <li class="nav-item"><a class="nav-link py-1" href="#tables">Tables</a></li>
+            <li class="nav-item"><a class="nav-link py-1" href="#feedback">Feedback</a></li>
+            <li class="nav-item"><a class="nav-link py-1" href="#states">States</a></li>
+          </ul>
+        </nav>
+
+        <!-- ============================================================ colours -->
+        <section id="colours" class="sg-section" aria-labelledby="colours-h">
+          <h2 id="colours-h">Colours</h2>
+          <div class="row g-3" id="sg-swatches"></div>
+          <p class="form-text mt-3 mb-0">Emerald is a fill colour: text on it is navy (5.8:1). Emerald text uses <code>#047857</code> (5.5:1 on white).</p>
+        </section>
+
+        <!-- ============================================================ typography -->
+        <section id="typography" class="sg-section" aria-labelledby="typography-h">
+          <h2 id="typography-h">Typography</h2>
+          <div class="card"><div class="card-body type-scale">
+            <p class="h1 mb-2">Display heading · Inter 600</p>
+            <p class="h3">Section heading</p>
+            <p class="h5">Card heading</p>
+            <p class="mb-2">Body text. Book a slot in under a minute — pay, show your QR code at the gate, and park.</p>
+            <p class="text-muted small mb-2">Secondary text for hints, metadata and timestamps.</p>
+            <p class="mb-0"><span class="fw-semibold tabular">₹1,240.00</span> · <span class="tabular">19 Nov 2026, 9:30 am</span> · <code>PK-7F3K2Q</code></p>
+          </div></div>
+        </section>
+
+        <!-- ============================================================ buttons -->
+        <section id="buttons" class="sg-section" aria-labelledby="buttons-h">
+          <h2 id="buttons-h">Buttons</h2>
+          <div class="card"><div class="card-body d-flex flex-wrap gap-2 align-items-center">
+            <button type="button" class="btn btn-primary">Primary</button>
+            <button type="button" class="btn btn-accent"><i class="bi bi-plus-lg" aria-hidden="true"></i>Book parking</button>
+            <button type="button" class="btn btn-outline-primary">Secondary</button>
+            <button type="button" class="btn btn-ghost">Ghost</button>
+            <button type="button" class="btn btn-danger">Cancel booking</button>
+            <button type="button" class="btn btn-primary" disabled>Disabled</button>
+            <button type="button" class="btn btn-primary btn-sm">Small</button>
+            <button type="button" class="btn btn-primary btn-lg">Large</button>
+            <button type="button" class="btn btn-outline-primary btn-icon" aria-label="Refresh"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i></button>
+            <button type="button" class="btn btn-primary" id="sg-loading-btn">Click to load</button>
+          </div></div>
+        </section>
+
+        <!-- ============================================================ forms -->
+        <section id="forms" class="sg-section" aria-labelledby="forms-h">
+          <h2 id="forms-h">Forms</h2>
+          <div class="card"><div class="card-body">
+            <form id="sg-form" class="row g-3" novalidate>
+              <div class="col-md-6">
+                <label class="form-label" for="sg-name">Full name</label>
+                <input class="form-control" id="sg-name" name="name" autocomplete="name" placeholder="Asha Rao">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="sg-email">Email</label>
+                <input class="form-control" id="sg-email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="sg-vehicle">Vehicle</label>
+                <select class="form-select" id="sg-vehicle" name="vehicleId">
+                  <option>KA01AB1234 · Car</option>
+                  <option>KA05XY9876 · Bike</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="sg-start">Start time</label>
+                <input class="form-control" id="sg-start" name="start" type="datetime-local" step="900" aria-describedby="sg-start-help">
+                <div class="form-text" id="sg-start-help">15-minute steps, facility time (IST).</div>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label" for="sg-amount">Amount</label>
+                <div class="input-group">
+                  <span class="input-group-text">₹</span>
+                  <input class="form-control" id="sg-amount" name="amount" inputmode="decimal" value="80.00">
+                </div>
+              </div>
+              <div class="col-md-6 d-flex align-items-end">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" role="switch" id="sg-switch" checked>
+                  <label class="form-check-label" for="sg-switch">Open 24 hours</label>
+                </div>
+              </div>
+              <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-primary">Show validation errors</button>
+                <button type="reset" class="btn btn-ghost" id="sg-form-reset">Reset</button>
+              </div>
+            </form>
+          </div></div>
+        </section>
+
+        <!-- ============================================================ cards -->
+        <section id="cards" class="sg-section" aria-labelledby="cards-h">
+          <h2 id="cards-h">Cards and stat tiles</h2>
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6 col-xl-3"><div class="card stat-card h-100"><div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3"><span class="stat-label">Occupancy</span><span class="stat-icon"><i class="bi bi-p-square" aria-hidden="true"></i></span></div>
+              <div class="stat-value">72%</div><div class="stat-meta">18 of 25 car slots</div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card stat-card h-100"><div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3"><span class="stat-label">Expected arrivals</span><span class="stat-icon accent"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i></span></div>
+              <div class="stat-value">14</div><div class="stat-meta">Next at 10:15 am</div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card stat-card h-100"><div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3"><span class="stat-label">Revenue today</span><span class="stat-icon"><i class="bi bi-currency-rupee" aria-hidden="true"></i></span></div>
+              <div class="stat-value">₹8,460</div><div class="stat-meta"><span class="text-accent fw-medium">+12%</span> vs yesterday</div></div></div></div>
+            <div class="col-sm-6 col-xl-3"><div class="card stat-card h-100"><div class="card-body">
+              <div class="d-flex justify-content-between align-items-start mb-3"><span class="stat-label">Overstays</span><span class="stat-icon"><i class="bi bi-hourglass-split" aria-hidden="true"></i></span></div>
+              <div class="stat-value">2</div><div class="stat-meta">₹200 to collect</div></div></div></div>
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6"><div class="card h-100">
+              <div class="card-header"><h3 class="card-title">Upcoming booking</h3><span class="status-badge tone-info">Confirmed</span></div>
+              <div class="card-body">
+                <dl class="row mb-0 small">
+                  <dt class="col-5 text-muted fw-medium">Reference</dt><dd class="col-7"><code>PK-7F3K2Q</code></dd>
+                  <dt class="col-5 text-muted fw-medium">When</dt><dd class="col-7">19 Nov, 9:30 – 11:30 am</dd>
+                  <dt class="col-5 text-muted fw-medium">Slot</dt><dd class="col-7">C-12 · Car</dd>
+                  <dt class="col-5 text-muted fw-medium">Paid</dt><dd class="col-7 mb-0">₹80.00</dd>
+                </dl>
+              </div>
+              <div class="card-footer bg-transparent d-flex gap-2">
+                <button type="button" class="btn btn-primary btn-sm"><i class="bi bi-qr-code" aria-hidden="true"></i>Show QR</button>
+                <button type="button" class="btn btn-ghost btn-sm">Details</button>
+              </div>
+            </div></div>
+            <div class="col-md-6"><div class="card card-hover stat-card h-100"><div class="card-body d-flex gap-3 align-items-start">
+              <span class="stat-icon accent flex-shrink-0"><i class="bi bi-lightning-charge" aria-hidden="true"></i></span>
+              <div><h3 class="card-title mb-1">Interactive card</h3><p class="text-muted small mb-0">Lifts slightly on hover. Use for clickable summaries such as quick actions.</p></div>
+            </div></div></div>
+          </div>
+        </section>
+
+        <!-- ============================================================ badges -->
+        <section id="badges" class="sg-section" aria-labelledby="badges-h">
+          <h2 id="badges-h">Status badges</h2>
+          <div class="card"><div class="card-body d-flex flex-wrap gap-2" id="sg-badges"></div></div>
+        </section>
+
+        <!-- ============================================================ tables -->
+        <section id="tables" class="sg-section" aria-labelledby="tables-h">
+          <h2 id="tables-h">Tables</h2>
+          <div class="card table-card">
+            <div class="card-header">
+              <h3 class="card-title">Recent bookings</h3>
+              <button type="button" class="btn btn-outline-primary btn-sm" id="sg-table-reload"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i>Reload</button>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover table-stack">
+                <caption class="visually-hidden">Recent bookings (sample data)</caption>
+                <thead><tr><th scope="col">Reference</th><th scope="col">Customer</th><th scope="col">When</th><th scope="col">Slot</th><th scope="col" class="text-end">Amount</th><th scope="col">Status</th></tr></thead>
+                <tbody id="sg-table-body"></tbody>
+              </table>
+            </div>
+            <div class="card-body border-top" id="sg-pagination"></div>
+          </div>
+        </section>
+
+        <!-- ============================================================ feedback -->
+        <section id="feedback" class="sg-section" aria-labelledby="feedback-h">
+          <h2 id="feedback-h">Alerts, toasts and dialogs</h2>
+          <div class="card"><div class="card-body">
+            <div class="alert alert-success d-flex gap-2" role="status"><i class="bi bi-check-circle-fill" aria-hidden="true"></i><div>Payment successful. Your booking is confirmed.</div></div>
+            <div class="alert alert-info d-flex gap-2" role="status"><i class="bi bi-info-circle-fill" aria-hidden="true"></i><div>Your slot is held for 5 minutes while you pay.</div></div>
+            <div class="alert alert-warning d-flex gap-2" role="status"><i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i><div>Cancellations close 2 hours before the start time.</div></div>
+            <div class="alert alert-danger d-flex gap-2" role="status"><i class="bi bi-exclamation-octagon-fill" aria-hidden="true"></i><div>No slot is available for that time.</div></div>
+            <div class="d-flex flex-wrap gap-2">
+              <button type="button" class="btn btn-outline-primary btn-sm" data-sg-toast="success">Success toast</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" data-sg-toast="info">Info toast</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" data-sg-toast="warning">Warning toast</button>
+              <button type="button" class="btn btn-outline-primary btn-sm" data-sg-toast="danger">Error toast</button>
+              <button type="button" class="btn btn-danger btn-sm" id="sg-confirm">Open confirmation dialog</button>
+            </div>
+          </div></div>
+        </section>
+
+        <!-- ============================================================ states -->
+        <section id="states" class="sg-section" aria-labelledby="states-h">
+          <h2 id="states-h">Loading, empty and error states</h2>
+          <div class="row g-3">
+            <div class="col-md-4"><div class="card h-100" id="sg-loading"></div></div>
+            <div class="col-md-4"><div class="card h-100" id="sg-empty"></div></div>
+            <div class="col-md-4"><div class="card h-100" id="sg-error"></div></div>
+          </div>
+          <div class="card mt-3"><div class="card-body">
+            <span class="skeleton mb-2" style="width:40%;height:1.25rem"></span>
+            <span class="skeleton mb-2" style="width:85%"></span>
+            <span class="skeleton" style="width:60%"></span>
+          </div></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+</body>
+</html>
