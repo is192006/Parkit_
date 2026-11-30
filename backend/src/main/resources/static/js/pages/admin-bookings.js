@@ -10,9 +10,11 @@
 import { api } from '../api.js';
 import { bootPortal } from '../shell.js';
 import {
-  el, icon, statusBadge, toast, renderRows, renderPagination, skeletonRows, emptyState, errorState,
+  el, icon, statusBadge, toast, toastError, renderRows, renderPagination, skeletonRows, emptyState, errorState,
+  withButtonLoading,
 } from '../ui.js';
-import { money, dateTime, dateTimeRange, toFacilityLocalInput, statusInfo } from '../format.js';
+import { downloadCsv } from '../download.js';
+import { money, dateTime, dateTimeRange, toFacilityLocalInput, statusInfo, facilityDate } from '../format.js';
 import { adminUrls, field, input, select, formModal, outcomeField } from '../admin-common.js';
 
 const root = document.querySelector('[data-page-root]');
@@ -49,8 +51,13 @@ root.replaceChildren(refundsPanel, filterForm,
       el('thead', {}, el('tr', {}, ['Reference', 'Customer', 'Vehicle', 'Slot', 'Scheduled', 'Amount', 'Status'].map((h) => el('th', { scope: 'col' }, h)))),
       tbody)),
     pager));
-actions.append(el('button', { type: 'button', class: 'btn btn-accent', dataset: { action: 'new-booking' }, onclick: newBooking },
-  icon('plus-lg'), 'New booking'));
+actions.append(
+  el('button', {
+    type: 'button', class: 'btn btn-outline-primary', dataset: { action: 'export-csv' },
+    onclick: (e) => withButtonLoading(e.currentTarget, exportCsv, 'Exporting…'),
+  }, icon('filetype-csv'), 'Export CSV'),
+  el('button', { type: 'button', class: 'btn btn-accent', dataset: { action: 'new-booking' }, onclick: newBooking },
+    icon('plus-lg'), 'New booking'));
 
 filterForm.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -94,13 +101,53 @@ const COLUMNS = [
   { label: 'Status', render: (r) => statusBadge(r.booking.status) },
 ];
 
+function currentQuery(extra) {
+  const query = { sort: 'scheduledStart,desc', ...extra };
+  for (const k of ['q', 'status', 'from', 'to', 'customerId']) if (filters[k]) query[k] = filters[k];
+  return query;
+}
+
+// ------------------------------------------------------------------ CSV export
+const EXPORT_PAGE_SIZE = 100;
+const EXPORT_MAX_ROWS = 5000;
+const CSV_COLUMNS = [
+  ['Reference', (r) => r.booking.reference],
+  ['Status', (r) => statusInfo(r.booking.status).label],
+  ['Customer', (r) => r.customerName],
+  ['Customer email', (r) => r.customerEmail],
+  ['Vehicle', (r) => r.booking.registrationNumber],
+  ['Vehicle type', (r) => r.booking.vehicleType],
+  ['Slot', (r) => r.booking.slotNumber || ''],
+  ['Start', (r) => dateTime(r.booking.startTime)],
+  ['End', (r) => dateTime(r.booking.endTime)],
+  ['Amount (INR)', (r) => r.booking.price?.total ?? ''],
+  ['Start (ISO, UTC)', (r) => r.booking.startTime],
+  ['End (ISO, UTC)', (r) => r.booking.endTime],
+];
+
+/** Exports every booking matching the current filters (all pages, not just the visible one). */
+async function exportCsv() {
+  try {
+    const rows = [];
+    for (let p = 0; ; p += 1) {
+      const res = await api.get('/api/admin/bookings', { query: currentQuery({ page: p, size: EXPORT_PAGE_SIZE }) });
+      rows.push(...res.content);
+      if (p + 1 >= res.totalPages || rows.length >= EXPORT_MAX_ROWS) break;
+    }
+    if (!rows.length) { toast('No bookings match the filters, so there is nothing to export.', { tone: 'warning' }); return; }
+    downloadCsv(`parkit-bookings-${facilityDate()}.csv`, CSV_COLUMNS, rows.slice(0, EXPORT_MAX_ROWS));
+    toast(`Exported ${Math.min(rows.length, EXPORT_MAX_ROWS)} booking${rows.length === 1 ? '' : 's'}.`, { tone: 'success' });
+  } catch (err) {
+    toastError(err, 'The bookings could not be exported.');
+  }
+}
+
 async function load() {
   syncUrl();
   renderActiveFilters();
   root.setAttribute('aria-busy', 'true');
   tbody.replaceChildren(...skeletonRows(7, 5));
-  const query = { page, size: 20, sort: 'scheduledStart,desc' };
-  for (const k of ['q', 'status', 'from', 'to', 'customerId']) if (filters[k]) query[k] = filters[k];
+  const query = currentQuery({ page, size: 20 });
   try {
     const result = await api.get('/api/admin/bookings', { query });
     if (filters.customerId && !filters.customer && result.content[0]) {

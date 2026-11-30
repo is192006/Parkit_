@@ -3,6 +3,7 @@
  * to the browser as a download. Times are UTC instants from the API, so every
  * calendar app shows them in its own zone correctly. Built entirely in the browser.
  */
+import { downloadText } from './download.js';
 
 /** 20261121T023000Z for an ISO instant. */
 function icsTime(value) {
@@ -65,18 +66,6 @@ export function bookingIcs(booking, { facilityName = 'ParkIt', detailsUrl } = {}
     'END:VCALENDAR',
   ].filter(Boolean);
   return `${lines.map(fold).join('\r\n')}\r\n`;
-}
-
-/** Saves text as a file through a temporary object URL. */
-export function downloadText(filename, text, type = 'text/plain;charset=utf-8') {
-  const url = URL.createObjectURL(new Blob([text], { type }));
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export function downloadBookingIcs(booking, opts) {
