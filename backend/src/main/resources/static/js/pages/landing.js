@@ -3,7 +3,7 @@
 // point to their own portal.
 import { api } from '../api.js';
 import { currentUser, homeFor } from '../auth.js';
-import { el, icon, emptyState } from '../ui.js';
+import { el, icon, emptyState, themeToggle } from '../ui.js';
 import { money } from '../format.js';
 
 const VEHICLE = {
@@ -11,6 +11,7 @@ const VEHICLE = {
   BIKE: { label: 'Bike', icon: 'bicycle', note: 'Two-wheelers' },
 };
 
+document.querySelector('[data-public-nav]')?.prepend(themeToggle());
 document.querySelectorAll('[data-year]').forEach((n) => { n.textContent = String(new Date().getFullYear()); });
 
 async function showFacility() {

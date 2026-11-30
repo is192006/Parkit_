@@ -11,6 +11,7 @@ import { bootPortal } from '../shell.js';
 import { el, icon, emptyState, errorState, withButtonLoading, clearFieldErrors, showFieldErrors } from '../ui.js';
 import { money, time, dateTime, duration, facilityDate } from '../format.js';
 import { TYPE_LABEL, adminUrls, field, input } from '../admin-common.js';
+import { downloadCsv } from '../download.js';
 
 const root = document.querySelector('[data-page-root]');
 const actions = document.querySelector('[data-page-actions]');
@@ -71,7 +72,32 @@ function statTile(id, label, value, meta, { iconName, tone, valueClass } = {}) {
       meta ? el('div', { class: 'stat-meta mt-1' }, meta) : null)));
 }
 
+function csvButton(id, onclick) {
+  return el('button', { type: 'button', class: 'btn btn-outline-primary btn-sm', dataset: { export: id }, onclick },
+    icon('filetype-csv'), 'Export CSV');
+}
+
 // ------------------------------------------------------------------ occupancy
+function exportOccupancy(report, all, totals) {
+  const total = report.total || {};
+  const rows = [
+    ...all.map(({ c, counts }) => ({ type: TYPE_LABEL[c.category] || c.category, c, available: counts.available })),
+    { type: 'All', c: total, available: totals.available ?? 0 },
+  ];
+  const stamp = facilityDate(report.generatedAt);
+  downloadCsv(`parkit-occupancy-${stamp}.csv`, [
+    ['Type', (r) => r.type],
+    ['Total slots', (r) => r.c.totalSlots ?? 0],
+    ['Occupied', (r) => r.c.occupied ?? 0],
+    ['Available', (r) => r.available],
+    ['Blocked', (r) => r.c.blockedSlots ?? 0],
+    ['Inactive', (r) => r.c.inactiveSlots ?? 0],
+    ['In service', (r) => r.c.operationalCapacity ?? 0],
+    ['Occupancy %', (r) => (r.c.occupancyPercent == null ? '' : Number(r.c.occupancyPercent).toFixed(1))],
+    ['As of', () => dateTime(report.generatedAt)],
+  ], rows);
+}
+
 function slotCounts(c, occupiedSlots) {
   // Vehicles parked in a blocked/inactive slot are "outside capacity" (BR-24); the bar shows slots.
   const outside = occupiedSlots.filter((s) => s.category === c.category && s.outsideCapacity).length;
@@ -161,7 +187,8 @@ function occupancySection(report) {
         el('div', { class: 'card-header' }, el('h3', { class: 'card-title' }, 'Slots by vehicle type')),
         el('div', { class: 'card-body' }, legend(SLOT_STATES), el('div', { class: 'mt-3' }, rows)))),
       el('div', { class: 'col-xl-5' }, el('div', { class: 'card h-100 table-card' },
-        el('div', { class: 'card-header' }, el('h3', { class: 'card-title' }, 'Table view')),
+        el('div', { class: 'card-header' }, el('h3', { class: 'card-title' }, 'Table view'),
+          csvButton('occupancy', () => exportOccupancy(report, all, totals))),
         el('div', { class: 'table-responsive' }, table)))),
     overCard);
 }
@@ -199,6 +226,24 @@ function breakdownChart(r) {
     }));
 }
 
+function exportRevenue(r) {
+  const row = (item, a, sign = 1) => ({ item, count: a?.count ?? '', amount: a ? (sign * Number(a.amount)).toFixed(2) : '' });
+  downloadCsv(`parkit-revenue-${r.from}-to-${r.to}.csv`, [
+    ['Period from', () => r.from],
+    ['Period to', () => r.to],
+    ['Item', (x) => x.item],
+    ['Count', (x) => x.count],
+    ['Amount (INR)', (x) => x.amount],
+  ], [
+    row('Booking payments', r.bookingPayments),
+    row('Overstay collected', r.overstayPayments),
+    row('Refunds', r.refunds, -1),
+    { item: 'Net revenue', count: '', amount: Number(r.netRevenue).toFixed(2) },
+    row('Pending payments (not revenue)', r.pendingPayments),
+    row('Failed payments (not revenue)', r.failedPayments),
+  ]);
+}
+
 function revenueResult(r) {
   const net = Number(r.netRevenue);
   const amountRow = (label, a, { out = false, cls } = {}) => el('tr', { class: cls || null },
@@ -217,7 +262,7 @@ function revenueResult(r) {
         el('div', { class: 'card-header' }, el('h3', { class: 'card-title' }, 'Breakdown')),
         el('div', { class: 'card-body' }, breakdownChart(r)))),
       el('div', { class: 'col-xl-5' }, el('div', { class: 'card h-100 table-card' },
-        el('div', { class: 'card-header' }, el('h3', { class: 'card-title' }, 'Table view')),
+        el('div', { class: 'card-header' }, el('h3', { class: 'card-title' }, 'Table view'), csvButton('revenue', () => exportRevenue(r))),
         el('div', { class: 'table-responsive' }, el('table', { class: 'table table-sm table-stack mb-0', dataset: { revenueTable: '' } },
           el('caption', { class: 'visually-hidden' }, 'Revenue for the selected period'),
           el('thead', {}, el('tr', {}, el('th', { scope: 'col' }, 'Item'), el('th', { scope: 'col' }, 'Count'), el('th', { scope: 'col', class: 'text-end' }, 'Amount'))),

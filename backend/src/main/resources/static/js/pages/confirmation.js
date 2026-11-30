@@ -9,6 +9,7 @@ import { bootPortal } from '../shell.js';
 import { el, icon, emptyState, errorState, loadingState, statusBadge } from '../ui.js';
 import { money, dateTimeRange, dateTime, fromFacilityLocal } from '../format.js';
 import { urls, refParam, VEHICLE_LABEL } from '../booking-common.js';
+import { downloadBookingIcs } from '../ics.js';
 
 const root = document.querySelector('[data-confirmation]');
 const titleEl = document.querySelector('[data-confirm-title]');
@@ -17,7 +18,17 @@ const ref = refParam();
 
 await bootPortal();
 
-function confirmedView(b, payments) {
+/** Facility name for the receipt and calendar entry; decorative, so failures fall back. */
+async function facilityName() {
+  try {
+    const f = await api.get('/api/facility', { notifyUnauthorized: false });
+    return f?.facilityName || 'ParkIt';
+  } catch {
+    return 'ParkIt';
+  }
+}
+
+function confirmedView(b, payments, facility) {
   const paid = payments.find((p) => p.paymentType === 'BOOKING' && p.status === 'SUCCESS');
   const deadline = fromFacilityLocal(b.cancellationDeadlineLocal);
   titleEl.textContent = 'Booking confirmed';
@@ -30,14 +41,24 @@ function confirmedView(b, payments) {
   });
   qr.addEventListener('error', () => qr.replaceWith(el('p', { class: 'text-muted small' }, 'The QR code could not be loaded. Use the booking reference at the entrance.')));
 
-  root.replaceChildren(el('div', { class: 'row g-4', dataset: { confirmState: 'confirmed' } },
+  const detailsUrl = new URL(urls.details(b.reference), window.location.origin).href;
+  // Shown only when printing (Bootstrap d-print-*): turns the page into a receipt.
+  const receiptHeader = el('div', { class: 'receipt-header d-none d-print-flex', dataset: { receiptHeader: '' } },
+    el('div', {},
+      el('div', { class: 'receipt-brand' }, el('span', { class: 'brand-mark', 'aria-hidden': 'true' }, 'P'), facility),
+      el('div', { class: 'small text-muted' }, 'Parking booking receipt')),
+    el('div', { class: 'text-end small' },
+      el('div', { class: 'fw-semibold' }, `Receipt for ${b.reference}`),
+      el('div', { class: 'text-muted' }, `Printed ${dateTime(new Date())}`)));
+
+  root.replaceChildren(receiptHeader, el('div', { class: 'row g-4', dataset: { confirmState: 'confirmed' } },
     el('div', { class: 'col-lg-5' }, el('section', { class: 'card h-100 text-center', 'aria-labelledby': 'qr-h' }, el('div', { class: 'card-body p-4' },
       el('span', { class: 'success-mark mb-3' }, icon('check-lg')),
       el('h2', { class: 'h5', id: 'qr-h' }, 'Your entry pass'),
       el('div', { class: 'qr-frame my-3' }, qr),
       el('div', { class: 'text-muted small mb-1' }, 'Booking reference'),
       el('div', { class: 'reference-code mb-3', dataset: { reference: b.reference } }, b.reference),
-      el('a', { class: 'btn btn-outline-primary btn-sm', href: urls.qr(b.reference), download: `parkit-${b.reference}.png` },
+      el('a', { class: 'btn btn-outline-primary btn-sm d-print-none', href: urls.qr(b.reference), download: `parkit-${b.reference}.png` },
         icon('download'), 'Download QR code'),
       el('p', { class: 'small text-muted mt-3 mb-0' }, 'The code contains only your booking reference.')))),
     el('div', { class: 'col-lg-7' }, el('section', { class: 'card h-100', 'aria-labelledby': 'conf-details-h' },
@@ -56,7 +77,14 @@ function confirmedView(b, payments) {
             ? `Free until ${dateTime(deadline)}` : 'No longer cancellable')),
         el('div', { class: 'alert alert-info d-flex gap-2', role: 'status' }, icon('info-circle-fill'),
           el('div', {}, 'Arrive within 15 minutes of your start time. Later arrivals are treated as a no-show.')),
-        el('div', { class: 'd-flex flex-wrap gap-2' },
+        el('div', { class: 'd-flex flex-wrap gap-2 mb-2 d-print-none', dataset: { receiptActions: '' } },
+          el('button', { type: 'button', class: 'btn btn-outline-primary', dataset: { action: 'print-receipt' }, onclick: () => window.print() },
+            icon('printer'), 'Print / save receipt'),
+          el('button', {
+            type: 'button', class: 'btn btn-outline-primary', dataset: { action: 'add-to-calendar' },
+            onclick: () => downloadBookingIcs(b, { facilityName: facility, detailsUrl }),
+          }, icon('calendar-plus'), 'Add to calendar')),
+        el('div', { class: 'd-flex flex-wrap gap-2 d-print-none' },
           el('a', { class: 'btn btn-primary', href: urls.details(b.reference) }, 'View booking'),
           el('a', { class: 'btn btn-outline-primary', href: '/customer/bookings.html' }, 'My bookings'),
           el('a', { class: 'btn btn-ghost', href: urls.book() }, icon('plus-lg'), 'Book another')))))));
@@ -74,8 +102,11 @@ async function load() {
     const b = await api.get(`/api/bookings/${encodeURIComponent(ref)}`);
     if (b.status === 'PENDING_PAYMENT') { window.location.replace(urls.pay(ref)); return; }
     if (b.status !== 'CONFIRMED') { window.location.replace(urls.details(ref)); return; }
-    const payments = await api.get(`/api/bookings/${encodeURIComponent(ref)}/payments`);
-    confirmedView(b, payments);
+    const [payments, facility] = await Promise.all([
+      api.get(`/api/bookings/${encodeURIComponent(ref)}/payments`),
+      facilityName(),
+    ]);
+    confirmedView(b, payments, facility);
   } catch (err) {
     titleEl.textContent = 'Booking';
     subtitleEl.textContent = '';
